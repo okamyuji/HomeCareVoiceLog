@@ -23,8 +23,11 @@ final class HomeCareVoiceLogUITests: XCTestCase {
 
         generateButton.tap()
         let shareButton = app.buttons["share-summary"]
-        let shareExists = shareButton.waitForExistence(timeout: 2)
-        XCTAssertTrue(shareExists)
+        // 要約が長いと共有ボタンは画面外になり、Form が行を作らない
+        if !shareButton.waitForExistence(timeout: 2) {
+            app.swipeUp()
+        }
+        XCTAssertTrue(shareButton.waitForExistence(timeout: 2))
     }
 
     func testCategorySelectionUpdatesSelectedLabel() {
